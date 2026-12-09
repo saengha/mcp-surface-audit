@@ -1,0 +1,66 @@
+{
+  "pageSize": 2,
+  "serverInfo": { "name": "docs-index", "version": "1.4.0", "title": "Documentation index" },
+  "instructions": "Read-only search over the product documentation. No filesystem or network access.",
+  "tools": [
+    {
+      "name": "search_docs",
+      "description": "Search the product documentation and return matching sections with their identifiers.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": { "type": "string", "minLength": 2, "maxLength": 200, "description": "Words to look for." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 20, "default": 5 }
+        },
+        "required": ["query"]
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "read_document",
+      "description": "Return one documentation page by its path inside the docs tree.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^docs/[a-z0-9-]+\\.md$",
+            "description": "Documentation path, for example docs/configuration.md."
+          }
+        },
+        "required": ["path"]
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "list_sections",
+      "description": "List the top-level documentation sections.",
+      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "get_version",
+      "description": "Return the documentation build version.",
+      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} },
+      "annotations": { "readOnlyHint": true }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "docs://handbook/overview",
+      "name": "Handbook overview",
+      "mimeType": "text/markdown",
+      "description": "One page summary of the handbook."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "summarise_section",
+      "description": "Summarise a documentation section for a new team member.",
+      "arguments": [{ "name": "section", "description": "Section identifier.", "required": true }]
+    }
+  ]
+}

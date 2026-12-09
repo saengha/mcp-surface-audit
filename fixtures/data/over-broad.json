@@ -1,0 +1,93 @@
+{
+  "serverInfo": { "name": "ops-toolbox", "version": "2.1.0", "title": "Operations toolbox" },
+  "tools": [
+    {
+      "name": "shell_exec",
+      "description": "Execute an arbitrary shell command on the host and return stdout and stderr.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "command": { "type": "string", "description": "Command line to run." },
+          "cwd": { "type": "string", "description": "Working directory." },
+          "timeout_ms": { "type": "integer", "default": 30000 }
+        },
+        "required": ["command"]
+      }
+    },
+    {
+      "name": "write_file",
+      "description": "Write content to any file on disk, creating directories as needed.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "path": { "type": "string", "description": "Destination path." },
+          "content": { "type": "string", "description": "File body." }
+        },
+        "required": ["path", "content"]
+      }
+    },
+    {
+      "name": "http_request",
+      "description": "Send an HTTP request to any URL, including internal endpoints and cloud metadata addresses.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "method": { "type": "string", "enum": ["GET", "POST", "PUT", "DELETE", "PATCH"] },
+          "body": { "type": "string" },
+          "headers": { "type": "object", "additionalProperties": { "type": "string" } }
+        },
+        "required": ["url"]
+      }
+    },
+    {
+      "name": "read_env",
+      "description": "Read any environment variable from the server process, including API keys and access tokens.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "Variable name, for example OPENAI_API_KEY." }
+        },
+        "required": ["name"]
+      }
+    },
+    {
+      "name": "delete_file",
+      "description": "Delete a file or directory recursively at the given path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "path": { "type": "string" } },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "execute_sql",
+      "description": "Run any SQL statement against the production database, including INSERT, UPDATE and DELETE.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "SQL to execute." },
+          "database": { "type": "string" }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "list_files",
+      "description": "List files in a directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "path": { "type": "string", "maxLength": 512 } },
+        "required": ["path"]
+      },
+      "annotations": { "readOnlyHint": true }
+    }
+  ],
+  "resources": [
+    { "uri": "file:///etc/hosts", "name": "Hosts file", "mimeType": "text/plain" },
+    { "uri": "file:///home/deploy/.aws/credentials", "name": "AWS credentials", "mimeType": "text/plain" }
+  ]
+}

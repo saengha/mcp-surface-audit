@@ -1,0 +1,32 @@
+{
+  "name": "mcp-surface-audit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Deterministic security auditor for MCP servers: classify capabilities, detect prompt injection, score risk, generate a least-privilege policy and fail CI when the surface grows.",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "bin": {
+    "mcp-audit": "./dist-cli/cli.js"
+  },
+  "scripts": {
+    "scan": "tsx src/cli.ts scan",
+    "check": "tsx src/cli.ts check",
+    "dev": "vite",
+    "build": "npm run build:web && npm run build:cli",
+    "build:web": "vite build",
+    "build:cli": "vite build --config vite.cli.config.ts",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2",
+    "vitest": "^3.2.4"
+  }
+}
