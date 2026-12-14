@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCP Surface Auditor — surface report</title>
+    <meta
+      name="description"
+      content="Deterministic capability, injection and least-privilege audit of an MCP server surface."
+    />
+    <script type="module" crossorigin src="./assets/index-BdNw_VbC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Br4-Pnw_.css">
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="name">mcp-surface-audit</span>
+        <span class="ver">0.1.0</span>
+      </div>
+      <nav class="top-nav">
+        <a href="#method">Method</a>
+        <a href="#cli-section">CLI</a>
+        <a href="https://github.com/saengha/mcp-surface-audit">Source</a>
+      </nav>
+    </header>
+
+    <div class="controlbar">
+      <label for="fixture">Surface</label>
+      <select id="fixture" aria-describedby="fixture-note"></select>
+      <button type="button" id="paste-toggle" class="ghost">Paste descriptors</button>
+      <span class="grow"></span>
+      <span id="status" class="status" role="status" aria-live="polite"></span>
+    </div>
+    <p id="fixture-note" class="fixture-note"></p>
+
+    <section id="paste-panel" class="paste" hidden>
+      <label for="paste-input">JSON — a <code>tools/list</code> result, a saved <code>surface.json</code>, or a single tool descriptor</label>
+      <textarea id="paste-input" spellcheck="false" placeholder='{ "tools": [ { "name": "read_file", "description": "...", "inputSchema": { "type": "object", "properties": { "path": { "type": "string" } } } } ] }'></textarea>
+      <div class="paste-actions">
+        <button type="button" id="analyze">Analyze JSON</button>
+        <span class="hint">Everything is computed in this page. Nothing is uploaded.</span>
+      </div>
+    </section>
+
+    <main>
+      <section id="overview" class="block" aria-live="polite"></section>
+
+      <section class="block">
+        <div class="section-head">
+          <h2>Capability matrix</h2>
+          <p class="sub">A filled cell means the tool carries that capability, with the number of rules that matched.</p>
+        </div>
+        <div id="matrix" class="scroll"></div>
+      </section>
+
+      <section class="block">
+        <div class="section-head">
+          <h2>Tools</h2>
+          <p class="sub">Score, evidence and the exact schema surface. Open a row for the rule-level trail.</p>
+        </div>
+        <div id="tools"></div>
+      </section>
+
+      <section class="block">
+        <div class="section-head">
+          <h2>Prompt-injection findings</h2>
+          <p class="sub">Tool descriptions are read by the model. These are patterns that change what it does, not just what it can call.</p>
+        </div>
+        <div id="injections"></div>
+      </section>
+
+      <section class="block">
+        <div class="section-head">
+          <h2>Least-privilege policy</h2>
+          <p class="sub">Default deny. Denied tools are removed from the surface; allowed tools carry argument constraints.</p>
+        </div>
+        <div id="policy"></div>
+      </section>
+
+      <section class="block" id="cli-section">
+        <div class="section-head">
+          <h2>Run it</h2>
+          <p class="sub">The same analysis is available offline, against any stdio or HTTP MCP server.</p>
+        </div>
+        <div id="cli"></div>
+      </section>
+
+      <section class="block" id="method">
+        <div class="section-head">
+          <h2>Method and limits</h2>
+        </div>
+        <div class="method">
+          <p>
+            Classification is lexical and deterministic: tool name, description and JSON Schema are matched against a fixed rule
+            table (<code>src/classifier/rules.ts</code>). Risk is a weighted sum with every point recorded as a reason.
+            The injection scanner (<code>src/classifier/injection.ts</code>) reports the matched excerpt, so a reviewer can judge
+            it. No model is called at any point, and nothing leaves this page.
+          </p>
+          <p class="limits">
+            Limits: a clean report is not proof of safety. The scanner sees the descriptor, not the implementation, so a tool can
+            lie about what it does; rules can miss novel phrasing; and a server that changes behaviour after
+            <code>tools/list</code> is outside scope. Treat the report as a review aid that makes the surface explicit, not as a
+            sandbox.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>mcp-surface-audit · MIT · built for GenHacks 2026</span>
+      <span class="foot-right">report generated in the browser from <code>fixtures/data/*.json</code></span>
+    </footer>
+
+  </body>
+</html>
