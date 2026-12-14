@@ -5,6 +5,7 @@
 **Project started:** 2026-12-09 (all code in this repository was written for this event)
 **Repository:** https://github.com/saengha/mcp-surface-audit
 **Live report page:** https://saengha.github.io/mcp-surface-audit/
+**Devpost project:** https://devpost.com/software/mcp-surface-auditor
 **Walkthrough video:** `docs/video/mcp-audit-walkthrough.mp4`
 **License:** MIT
 

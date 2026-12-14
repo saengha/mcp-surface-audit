@@ -2,6 +2,8 @@
 
 A deterministic security audit for [Model Context Protocol](https://modelcontextprotocol.io) servers.
 
+**Live report:** https://saengha.github.io/mcp-surface-audit/ · **Walkthrough (80s):** https://youtu.be/oQhEyQ-oqwM
+
 Point it at an MCP server (stdio or HTTP) or at a saved `tools/list` dump, and it reports what the server can
 actually do to the machine it runs on, which tool descriptions are trying to steer the model, what the
 least-privilege policy should be, and whether the surface grew since the last review.
